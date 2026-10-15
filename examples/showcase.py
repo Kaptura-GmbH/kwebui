@@ -34,7 +34,7 @@ class Showcase(KApp):
         sidebar.text("Navigation", size=18, bold=True)
         sidebar.button("Home", on_click=lambda: print("home clicked"))
         sidebar.button("Settings", on_click=lambda: print("settings clicked"))
-        sidebar.text("Pinned open (collapsible=False) -- no collapse arrow.", color="#6b7280")
+        sidebar.text("Pinned open (collapsible=False) --no collapse arrow.", color="#6b7280")
 
         self.text("kwebui Showcase", size=28, bold=True)
         self.text("Every built-in widget, wired to a Python callback.", color="#6b7280")

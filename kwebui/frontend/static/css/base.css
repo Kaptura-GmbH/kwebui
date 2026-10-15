@@ -89,6 +89,15 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
 
 .sg-text {
   margin: 0;
+  /* Callers pass "\n"/"\n\n" for real line/paragraph breaks -- plain
+     "normal" white-space collapses all of that into one run-on line
+     (same fix as .sg-alert-text). */
+  white-space: pre-line;
+  /* A row container's flex-item default min-width:auto would otherwise
+     refuse to shrink below an unbroken run's own width and overflow the
+     row instead of wrapping it. */
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .sg-button {
@@ -431,6 +440,16 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
   padding: 0.65rem 0.9rem;
   border-radius: 6px;
   border: 1px solid var(--sg-border);
+}
+
+.sg-alert-text {
+  /* Same fix as .sg-text above: preserve "\n"/"\n\n" as real breaks, and
+     let a long unbroken run wrap instead of overflowing -- .sg-alert is
+     a flex row, so its text span also needs min-width: 0 to actually be
+     allowed to shrink. */
+  white-space: pre-line;
+  min-width: 0;
+  overflow-wrap: break-word;
 }
 
 .sg-alert-success { background: rgba(22, 163, 74, 0.12); border-color: #16a34a; }

@@ -34,4 +34,4 @@ class Demo(KApp):
 
 
 if __name__ == "__main__":
-    Demo(title="Demo", edit_mode=False).run()
+    Demo(title="Demo", edit_mode=True).run()

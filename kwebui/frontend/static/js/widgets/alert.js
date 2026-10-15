@@ -9,7 +9,7 @@ for (const level of ["success", "info", "warning", "error"]) {
     template: `
       <div class="sg-alert sg-alert-${level}">
         <span>{{ data.props.icon || "" }}</span>
-        <span>{{ data.props.text }}</span>
+        <span class="sg-alert-text">{{ data.props.text }}</span>
       </div>
     `,
   });
