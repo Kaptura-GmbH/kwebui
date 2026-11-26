@@ -558,7 +558,12 @@ self.container(border_roundness=False)  # square corners instead of rounded
 `width` and `stretch` work exactly like [Image](#image)'s: `width`
 defaults to `-1` (sized to its own content), any value above `0` resizes
 the box to that many pixels wide, and `stretch=True` fills the parent
-container's width instead and takes priority over `width`. `height`
+container's width instead and takes priority over `width`. A container
+is never wider than its parent, though: "sized to its own content" stops
+at the parent's width, and long text, alerts or labels inside wrap onto
+the next line (even a long run with no spaces, like a URL or hash)
+instead of widening the container or the page. A `width` larger than the
+parent is capped the same way. `height`
 follows the same `-1`-means-natural-size convention as `width`, but has
 no `stretch` equivalent — there's no way to make a container fill its
 parent's *height*, only give it an explicit one. Change it later with

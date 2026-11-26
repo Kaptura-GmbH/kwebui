@@ -100,8 +100,16 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
   overflow-wrap: break-word;
 }
 
+/* Long-content rule shared by every widget below that sizes itself to its
+   content (width: max-content): content never makes a widget wider than
+   its parent. `max-width: 100%` caps the box, and `overflow-wrap: anywhere`
+   (not `break-word`) lets even an unbroken run (a hash, URL, path) wrap --
+   `anywhere` also lowers the min-content width, which is what a flex item
+   or table cell sizes against, so it works in those contexts too. */
 .sg-button {
   width: max-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.5rem 1.25rem;
   border: 1px solid var(--sg-border);
   border-radius: 6px;
@@ -126,6 +134,11 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
   gap: 0.5rem;
 }
 
+.sg-checkbox > span {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 [data-highlighted="true"] {
   outline: 2px solid var(--sg-highlight-color, var(--sg-highlight, #dc2626));
   outline-offset: 2px;
@@ -136,6 +149,12 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
   flex-direction: column;
   gap: 0.25rem;
   max-width: 320px;
+}
+
+.sg-textedit label,
+.sg-slider label,
+.sg-file-uploader label {
+  overflow-wrap: anywhere;
 }
 
 .sg-textedit input,
@@ -231,6 +250,11 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
   padding: 0;
   border: none;
   min-width: 0;
+  /* container.js gives an unsized container `width: max-content`; without
+     this cap a long text/alert inside it grows the container (and the
+     page) to the text's full one-line width instead of wrapping it. Also
+     caps an explicit `width=` larger than the parent. */
+  max-width: 100%;
 }
 
 .sg-container[data-border="true"] {
@@ -238,6 +262,7 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
 }
 
 .sg-container-caption {
+  overflow-wrap: anywhere;
   padding: 0 0.4em;
   margin-left: 0.5rem;
   color: var(--sg-fg);
@@ -273,10 +298,12 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
 .sg-table {
   border-collapse: collapse;
   font-size: 0.9rem;
+  max-width: 100%;
 }
 
 .sg-table th,
 .sg-table td {
+  overflow-wrap: anywhere;
   padding: 0.4rem 0.75rem;
   text-align: left;
 }
@@ -352,6 +379,7 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
 
 .sg-html {
   max-width: 100%;
+  overflow-wrap: anywhere;
 }
 
 .sg-slider {
@@ -369,6 +397,9 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
 
 .sg-slider-row input[type="range"] {
   flex: 1;
+  /* A range input's built-in minimum width (~130px) would otherwise push
+     the value readout out of a narrow column. */
+  min-width: 0;
   accent-color: var(--sg-accent);
 }
 
@@ -401,7 +432,13 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
   display: none;
 }
 
+.sg-spinner > span:last-child {
+  min-width: 0;
+  overflow-wrap: anywhere;
+}
+
 .sg-spinner-ring {
+  flex-shrink: 0;
   width: 1.1rem;
   height: 1.1rem;
   border: 2px solid var(--sg-border);
@@ -417,7 +454,10 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
 .sg-toast {
   position: fixed;
   right: 1rem;
-  max-width: 320px;
+  /* 320px, but never past the left screen edge on a narrow viewport
+     (1rem gap each side, minus this box's own 2rem horizontal padding). */
+  max-width: min(320px, calc(100vw - 4rem));
+  overflow-wrap: anywhere;
   padding: 0.65rem 1rem;
   border-radius: 8px;
   border: 1px solid var(--sg-border);
@@ -437,6 +477,10 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
   display: flex;
   align-items: flex-start;
   gap: 0.5rem;
+  /* Same as .sg-text: inside a direction="horizontal" container the alert
+     is itself a flex item, and min-width:auto would refuse to shrink it
+     below its message's one-line width. */
+  min-width: 0;
   padding: 0.65rem 0.9rem;
   border-radius: 6px;
   border: 1px solid var(--sg-border);
@@ -467,6 +511,8 @@ body.sg-has-sidebar.sg-sidebar-collapsed {
   align-items: center;
   gap: 0.3rem;
   width: max-content;
+  max-width: 100%;
+  overflow-wrap: anywhere;
   padding: 0.15rem 0.6rem;
   border-radius: 9999px;
   font-size: 0.8rem;
@@ -561,7 +607,10 @@ body.sg-terminated #topbar-root {
   border: 1px solid var(--sg-border);
   border-radius: 10px;
   padding: 1.25rem 1.5rem;
-  max-width: 360px;
+  /* 360px content width, but on a narrow viewport never wider than the
+     screen minus 1rem each side (and minus this box's 3rem padding). */
+  max-width: min(360px, calc(100vw - 5rem));
+  overflow-wrap: anywhere;
   background: var(--sg-bg);
   color: var(--sg-fg);
 }
